@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://b20lefjxks3gb"]
+
+[ext_resource type="Script" path="res://basic_animation.gd" id="1_p1hex"]
+[ext_resource type="Texture2D" uid="uid://c21iyyysebcpg" path="res://icon.svg" id="1_xqqye"]
+
+[sub_resource type="Animation" id="Animation_srsl3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(557, 341)]
+}
+
+[sub_resource type="Animation" id="Animation_uqk2s"]
+resource_name = "move"
+length = 5.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.03333, 2.03333, 3.06667, 4.16667, 5.1),
+"transitions": PackedFloat32Array(2.2974, 2.2974, 0.435275, 0.435275, 2.2974, 2.2974),
+"update": 0,
+"values": [Vector2(191, 341), Vector2(557, 341), Vector2(914, 341), Vector2(914, 341), Vector2(557, 341), Vector2(191, 341)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0fqmn"]
+_data = {
+"RESET": SubResource("Animation_srsl3"),
+"move": SubResource("Animation_uqk2s")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_p1hex")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(557, 341)
+texture = ExtResource("1_xqqye")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0fqmn")
+}

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://mbjlh1w24b1"]
+
+[ext_resource type="Script" uid="uid://qwj3of3u17rj" path="res://button.gd" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 515.0
+offset_top = 108.0
+offset_right = 614.0
+offset_bottom = 148.0
+text = "Start"
+script = ExtResource("1_wtcfe")

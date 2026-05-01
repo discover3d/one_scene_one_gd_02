@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol = "gde_@GDEXTENSION_ENTRY_POINT@_library_init"
+compatibility_minimum = 4.1
+
+[libraries]
+windows.64 = "@GDEXTENSION_NAME@.dll"
+windows.debug.x86_64 = "res://bin/@GDEXTENSION_NAME@.windows.debug.64.dll"
+macos.debug = "res://bin/lib@GDEXTENSION_NAME@.darwin.debug.64.dylib"

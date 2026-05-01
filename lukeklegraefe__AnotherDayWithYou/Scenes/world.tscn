@@ -1,0 +1,496 @@
+[gd_scene load_steps=52 format=3 uid="uid://bgfochcc0lojo"]
+
+[ext_resource type="Script" path="res://scenes/World.gd" id="1_ur4i2"]
+[ext_resource type="PackedScene" uid="uid://yqqc64bqnfcc" path="res://objects/player.tscn" id="2_xbu0l"]
+[ext_resource type="Script" path="res://objects/Door.gd" id="3_fwqhu"]
+[ext_resource type="PackedScene" uid="uid://ddrbks0gwycxt" path="res://systems/interaction/Interactable.tscn" id="4_1qmwv"]
+[ext_resource type="Resource" uid="uid://c00e4cvhoxp32" path="res://dialogue/npcs/test.dialogue" id="5_f84ed"]
+[ext_resource type="PackedScene" uid="uid://chjy7joee7k7g" path="res://models/other/duck.glb" id="6_31y3i"]
+[ext_resource type="PackedScene" uid="uid://da0oppomul64w" path="res://models/npcs/forg.blend" id="7_5n3a8"]
+[ext_resource type="Script" path="res://models/npcs/person.gd" id="8_amtgi"]
+[ext_resource type="Resource" uid="uid://m6x6hurhbc7a" path="res://dialogue/npcs/duckRace.dialogue" id="9_7dj6u"]
+[ext_resource type="PackedScene" uid="uid://ck605gy2xl2le" path="res://models/npcs/trafficCone.blend" id="10_i23rt"]
+[ext_resource type="PackedScene" uid="uid://dljh2k13jqcyw" path="res://models/npcs/forg2.blend" id="11_okxhb"]
+[ext_resource type="Resource" uid="uid://so1ji1uxyq40" path="res://dialogue/npcs/wulbrenBongleHater.dialogue" id="12_5pmd7"]
+[ext_resource type="PackedScene" uid="uid://c4tr5kkebtxec" path="res://models/buildings/building1.blend" id="13_xcunc"]
+[ext_resource type="PackedScene" uid="uid://by16ltv8w4so2" path="res://models/buildings/building1-2.blend" id="14_p3kgi"]
+[ext_resource type="PackedScene" uid="uid://cnu3c52k0ylx2" path="res://models/buildings/building1-3.blend" id="15_7sq6o"]
+[ext_resource type="PackedScene" uid="uid://bg3q6a2fawle6" path="res://models/buildings/arcade.blend" id="16_7qphq"]
+[ext_resource type="Texture2D" uid="uid://k64urvsiai7y" path="res://models/other/463193-200.png" id="17_w20xu"]
+[ext_resource type="PackedScene" uid="uid://dl8pxfgxf5c63" path="res://models/buildings/straight.blend" id="18_86ym1"]
+[ext_resource type="PackedScene" uid="uid://cgenqhwtf8tpo" path="res://models/buildings/tsection.blend" id="19_qyqdi"]
+[ext_resource type="PackedScene" uid="uid://cpbmewkicab3e" path="res://models/buildings/apartment.blend" id="20_r67dy"]
+[ext_resource type="PackedScene" uid="uid://bvkm41mmyo4ye" path="res://models/buildings/curve.blend" id="21_x7a6d"]
+[ext_resource type="PackedScene" uid="uid://dcl36viga2drb" path="res://models/buildings/riverside.blend" id="22_fxjgj"]
+[ext_resource type="PackedScene" uid="uid://c0xna27np5vfu" path="res://scenes/water.tscn" id="23_fc3ct"]
+[ext_resource type="Shader" path="res://scenes/water.gdshader" id="24_x1hwu"]
+[ext_resource type="Script" path="res://scenes/minigames/finishLine.gd" id="25_mu4b8"]
+[ext_resource type="Texture2D" uid="uid://wfg43c2kvo2r" path="res://models/buildings/checkeredFlag.png" id="26_7o13l"]
+[ext_resource type="PackedScene" uid="uid://cfrnv6rrh1p2l" path="res://models/buildings/buoy.blend" id="27_vxb6o"]
+[ext_resource type="PackedScene" uid="uid://kf22e7rxrbkm" path="res://models/buildings/car.blend" id="28_cvff2"]
+[ext_resource type="PackedScene" uid="uid://bc44vluormvnr" path="res://models/buildings/intersection.blend" id="29_yblk3"]
+[ext_resource type="PackedScene" uid="uid://8ainwxt0sr0l" path="res://models/buildings/gachaMachine.blend" id="30_dmcdn"]
+[ext_resource type="Script" path="res://models/buildings/gachaMachine.gd" id="31_wotvf"]
+[ext_resource type="PackedScene" uid="uid://coq8ac7a2vvpn" path="res://models/buildings/gachaItem1.blend" id="32_4xseq"]
+[ext_resource type="Resource" uid="uid://bov37l2o27rb5" path="res://dialogue/gachaMachine.dialogue" id="32_pxh7d"]
+[ext_resource type="PackedScene" uid="uid://40inyy45cl5n" path="res://models/buildings/gachaItem2.blend" id="33_ac4ya"]
+[ext_resource type="PackedScene" uid="uid://c5u4chj84cmat" path="res://models/buildings/gachaItem3.blend" id="34_amu76"]
+[ext_resource type="PackedScene" uid="uid://cmcj6u85lee66" path="res://models/buildings/gachaBlue.blend" id="34_cwj3b"]
+[ext_resource type="PackedScene" uid="uid://dpefj1a1aoc01" path="res://models/buildings/gachaYellow.blend" id="35_48xfu"]
+[ext_resource type="PackedScene" uid="uid://du1yi4g7yk4v1" path="res://models/buildings/gachaRed.blend" id="36_rsw67"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ph4dc"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_u7sso"]
+sky_material = SubResource("ProceduralSkyMaterial_ph4dc")
+
+[sub_resource type="Environment" id="Environment_4w2fl"]
+background_mode = 2
+sky = SubResource("Sky_u7sso")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aupdq"]
+albedo_color = Color(0.486275, 0.717647, 0.290196, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ln07i"]
+albedo_color = Color(0.721569, 0.25098, 0.682353, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fivqt"]
+size = Vector3(2.24414, 3.30209, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jisp3"]
+size = Vector3(2.69642, 8.63554, 2.73352)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6yqiy"]
+size = Vector3(2.605, 4.18, 2.125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxm5u"]
+render_priority = 0
+shader = ExtResource("24_x1hwu")
+shader_parameter/out_color = Vector4(0, 0.2, 1, 1)
+shader_parameter/amount = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hjft5"]
+material = SubResource("ShaderMaterial_qxm5u")
+size = Vector2(1000, 1000)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_luhht"]
+size = Vector3(2.13874, 2.385, 17.336)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tl81m"]
+albedo_texture = ExtResource("26_7o13l")
+uv1_scale = Vector3(3, 15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxng1"]
+
+[node name="World" type="Node3D" node_paths=PackedStringArray("player")]
+script = ExtResource("1_ur4i2")
+player = NodePath("Player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_color = Color(0.772549, 0.576471, 0.486275, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4w2fl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.48184, 0, 0)
+material_override = SubResource("StandardMaterial3D_aupdq")
+use_collision = true
+size = Vector3(99.6031, 0.002, 59.8053)
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_xbu0l")]
+transform = Transform3D(1.59319, 0, 0, 0, 1.59319, 0, 0, 0, 1.59319, 10, 0.1, 20)
+
+[node name="Door-Shop" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 37.153, 1.8801, -10.9906)
+material_override = SubResource("StandardMaterial3D_ln07i")
+use_collision = true
+size = Vector3(2.12716, 3.27471, 1)
+script = ExtResource("3_fwqhu")
+
+[node name="Interactable" parent="Door-Shop" instance=ExtResource("4_1qmwv")]
+dialogue_resource = ExtResource("5_f84ed")
+
+[node name="CollisionShape3D" parent="Door-Shop/Interactable" index="0"]
+shape = SubResource("BoxShape3D_fivqt")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="duck" parent="." instance=ExtResource("6_31y3i")]
+transform = Transform3D(1.11026, 0, 0, 0, 1.11026, 0, 0, 0, 1.11026, -8.24462, 0.0956514, -0.641901)
+
+[node name="gachaMachine" parent="." instance=ExtResource("30_dmcdn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.001, 9.5)
+script = ExtResource("31_wotvf")
+
+[node name="Glass" parent="gachaMachine" index="1"]
+transparency = 0.5
+
+[node name="Door" parent="gachaMachine" index="2"]
+transparency = 0.5
+
+[node name="Knob" parent="gachaMachine" index="3"]
+transform = Transform3D(0.922684, 0, 0, 0, 1.80108, -0.0135524, 0, 0.0226871, 1.0759, 0.982708, 1.33526, 0)
+
+[node name="Interactable" parent="gachaMachine" instance=ExtResource("4_1qmwv")]
+dialogue_resource = ExtResource("32_pxh7d")
+
+[node name="CollisionShape3D" parent="gachaMachine/Interactable" index="0"]
+shape = SubResource("BoxShape3D_jisp3")
+
+[node name="forg" parent="." instance=ExtResource("7_5n3a8")]
+transform = Transform3D(0.633516, 0, 0.773729, 0, 1, 0, -0.773729, 0, 0.633516, 6.08648, 2.24405, 13.3379)
+script = ExtResource("8_amtgi")
+
+[node name="Interactable" parent="forg" instance=ExtResource("4_1qmwv")]
+dialogue_resource = ExtResource("9_7dj6u")
+
+[node name="CollisionShape3D" parent="forg/Interactable" index="0"]
+shape = SubResource("BoxShape3D_6yqiy")
+
+[node name="trafficCone" parent="." instance=ExtResource("10_i23rt")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.377, 0.17272, 23.9948)
+
+[node name="trafficCone2" parent="." instance=ExtResource("10_i23rt")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.0412, 0.17272, 14.6968)
+
+[node name="trafficCone3" parent="." instance=ExtResource("10_i23rt")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.0381, 0.0356978, 19.2687)
+
+[node name="forg3" parent="." instance=ExtResource("11_okxhb")]
+transform = Transform3D(-0.803867, 0, 0.594808, 0, 1, 0, -0.594808, 0, -0.803867, -12.2265, 2.29618, 24.2454)
+script = ExtResource("8_amtgi")
+person_name = "Wulbren Bongle Hater"
+
+[node name="Interactable" parent="forg3" instance=ExtResource("4_1qmwv")]
+dialogue_resource = ExtResource("12_5pmd7")
+
+[node name="building1" parent="." instance=ExtResource("13_xcunc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -25.5684, 0.001, 30)
+
+[node name="building1-2" parent="." instance=ExtResource("14_p3kgi")]
+transform = Transform3D(-0.692974, 0, -0.720962, 0, 1, 0, 0.720962, 0, -0.692974, -45.7205, 0.0010004, 21.4057)
+
+[node name="building1-3" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -23.1892, -0.0389118, 9.19073)
+
+[node name="building2" parent="." instance=ExtResource("13_xcunc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.1435, 0, 30)
+
+[node name="building1-4" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 25.2912, 0.000997545, 29.8936)
+
+[node name="arcade" parent="." instance=ExtResource("16_7qphq")]
+transform = Transform3D(0.00534068, 0, -0.999986, 0, 1, 0, 0.999986, 0, 0.00534068, -4.99328, -0.308841, 32.5956)
+
+[node name="Sprite3D" type="Sprite3D" parent="arcade"]
+transform = Transform3D(-1.2666e-07, 0, 3, 0, 3, 0, -3, 0, -1.2666e-07, -9.96365, 8.6791, -0.0369562)
+texture = ExtResource("17_w20xu")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.7215, 7.77361, -11.7368)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.72682, 7.77361, -10.7397)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.73229, 7.77361, -9.7162)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.73757, 7.77361, -8.72787)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.74287, 7.77361, -7.73514)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.74826, 7.77361, -6.72599)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.75363, 7.77361, -5.72178)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.81483, 7.77361, 5.73795)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.82016, 7.77361, 6.73506)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.82562, 7.77361, 7.75854)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.8309, 7.77361, 8.74687)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.83621, 7.77361, 9.73959)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.84159, 7.77361, 10.7487)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="arcade"]
+transform = Transform3D(1, 0, -4.65661e-10, 0, 1, 0, 4.65661e-10, 0, 1, -8.84695, 7.77361, 11.753)
+light_color = Color(1, 0.623529, 0.239216, 1)
+light_energy = 0.5
+light_specular = 0.0
+light_bake_mode = 1
+omni_range = 1.013
+
+[node name="straight3" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.947, 0.05, 19.339)
+
+[node name="straight4" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -19.8782, 0.05, 19.3388)
+
+[node name="building1-5" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(0.0205415, 0, -0.999789, 0, 1, 0, 0.999789, 0, 0.0205415, 23.3746, 0.000999453, -17.4869)
+
+[node name="building1-6" parent="." instance=ExtResource("14_p3kgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5235, 0.00100994, -6.13937)
+
+[node name="building4" parent="." instance=ExtResource("13_xcunc")]
+transform = Transform3D(-0.999957, 0, 0.00925029, 0, 1, 0, -0.00925029, 0, -0.999957, -0.848818, 0.000998093, -12.8234)
+
+[node name="tsection" parent="." instance=ExtResource("19_qyqdi")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.023, 0.05, 19.339)
+
+[node name="straight2" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.023, 0.05, 3.353)
+
+[node name="straight5" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3.93942, 0.05, -28.647)
+
+[node name="building1-8" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.818226, 0.00100136, 8.97968)
+
+[node name="building3" parent="." instance=ExtResource("13_xcunc")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.658309, 1.90735e-06, -1.44508)
+
+[node name="building1-9" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -32.4089, 0.000997546, 0.339439)
+
+[node name="building1-10" parent="." instance=ExtResource("14_p3kgi")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -12.1119, 0.00100612, 8.89981)
+
+[node name="apartment" parent="." instance=ExtResource("20_r67dy")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 26.7527, -0.185727, 6.86708)
+
+[node name="trafficCone4" parent="." instance=ExtResource("10_i23rt")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.0381, 0.0356978, 16.9933)
+
+[node name="trafficCone5" parent="." instance=ExtResource("10_i23rt")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 31.0381, 0.0356978, 21.4235)
+
+[node name="curve3" parent="." instance=ExtResource("21_x7a6d")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -37.596, 0.05, 14.055)
+
+[node name="straight6" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.871, 0.05, -4.56583)
+
+[node name="straight7" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -19.9126, 0.05, -28.647)
+
+[node name="riverside" parent="." instance=ExtResource("22_fxjgj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.205, 0.05, -20.6113)
+
+[node name="riverside2" parent="." instance=ExtResource("22_fxjgj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.205, 0.05, -5.61928)
+
+[node name="Water" parent="." instance=ExtResource("23_fc3ct")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -522.567, -3.68335, -23.8071)
+
+[node name="MeshInstance3D" parent="Water" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.219421, -0.664581, 0.117889)
+mesh = SubResource("PlaneMesh_hjft5")
+
+[node name="FinishLine" type="Area3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -69.7797, -1.90323, -28.3716)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("25_mu4b8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.49841, 0)
+shape = SubResource("BoxShape3D_luhht")
+
+[node name="Container" type="Node3D" parent="FinishLine"]
+
+[node name="flag" type="MeshInstance3D" parent="FinishLine/Container"]
+transform = Transform3D(-8.74228e-08, -0.01, 0, 2, -4.37114e-10, 0, 0, 0, 18, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_tl81m")
+mesh = SubResource("BoxMesh_xxng1")
+skeleton = NodePath("")
+
+[node name="rightBuoy" parent="FinishLine/Container" instance=ExtResource("27_vxb6o")]
+transform = Transform3D(0.0864602, 0, 0.996255, 0, 1, 0, -0.996255, 0, 0.0864602, 0, -2.62671, 9.98253)
+
+[node name="leftBuoy" parent="FinishLine/Container" instance=ExtResource("27_vxb6o")]
+transform = Transform3D(-0.0871558, 0, -0.996195, 0, 1, 0, 0.996195, 0, -0.0871558, 0, -2.627, -9.983)
+
+[node name="riverside3" parent="." instance=ExtResource("22_fxjgj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.2054, 0.000997543, 24.3181)
+
+[node name="riverside4" parent="." instance=ExtResource("22_fxjgj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.205, 0.05, 9.348)
+
+[node name="car" parent="." instance=ExtResource("28_cvff2")]
+transform = Transform3D(0.0197733, 0, -0.999804, 0, 1, 0, 0.999804, 0, 0.0197733, -12.4127, 1.60144, 17.9455)
+
+[node name="car2" parent="." instance=ExtResource("28_cvff2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15.3368, 1.60144, -26.9938)
+
+[node name="building1-7" parent="." instance=ExtResource("15_7sq6o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.0015, -0.0389099, -9.13297)
+
+[node name="building1-11" parent="." instance=ExtResource("14_p3kgi")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -23.459, 0.00100421, -9.8762)
+
+[node name="apartment2" parent="." instance=ExtResource("20_r67dy")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -11.3529, -0.185727, -5.5802)
+
+[node name="building5" parent="." instance=ExtResource("13_xcunc")]
+transform = Transform3D(-0.306244, 0, -0.951953, 0, 1, 0, 0.951953, 0, -0.306244, -36.9943, 0.000998093, 29.4995)
+
+[node name="curve4" parent="." instance=ExtResource("21_x7a6d")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -37.596, 0.05, 76.7551)
+
+[node name="curve5" parent="." instance=ExtResource("21_x7a6d")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -17.1583, 0.05, 75.8863)
+
+[node name="curve6" parent="." instance=ExtResource("21_x7a6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.6118, 0.049999, -22.2652)
+
+[node name="curve7" parent="." instance=ExtResource("21_x7a6d")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -18.0846, 0.05, 55.2836)
+
+[node name="straight8" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.023, 0.05, -12.647)
+
+[node name="intersection" parent="." instance=ExtResource("29_yblk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.023, 0.05, -28.647)
+
+[node name="straight9" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 43.983, 0.05, -28.647)
+
+[node name="straight10" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 28.0099, 0.05, -28.647)
+
+[node name="straight11" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 43.9379, 0.05, 19.353)
+
+[node name="straight12" parent="." instance=ExtResource("18_86ym1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 27.9648, 0.05, 19.353)
+
+[node name="gachaItem1" parent="." instance=ExtResource("32_4xseq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2422, -0.0565212, 6.03218)
+
+[node name="gachaItem2" parent="." instance=ExtResource("33_ac4ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.53588, -0.0765333, 3.57084)
+
+[node name="gachaItem3" parent="." instance=ExtResource("34_amu76")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45533, -0.0135438, 0.723061)
+
+[node name="gachaBlue" parent="." instance=ExtResource("34_cwj3b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, 10)
+
+[node name="Top" parent="gachaBlue" index="0"]
+transparency = 0.2
+
+[node name="gachaYellow" parent="." instance=ExtResource("35_48xfu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, 9.5)
+
+[node name="Top" parent="gachaYellow" index="0"]
+transparency = 0.2
+
+[node name="gachaRed" parent="." instance=ExtResource("36_rsw67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, 9)
+
+[node name="Top" parent="gachaRed" index="0"]
+transparency = 0.2
+
+[connection signal="interacted" from="Door-Shop/Interactable" to="Door-Shop" method="_on_interactable_interacted"]
+[connection signal="interacted" from="gachaMachine/Interactable" to="gachaMachine" method="_on_interactable_interacted"]
+[connection signal="interacted" from="forg/Interactable" to="forg" method="_on_interactable_interacted"]
+[connection signal="interacted" from="forg3/Interactable" to="forg3" method="_on_interactable_interacted"]
+[connection signal="body_entered" from="FinishLine" to="FinishLine" method="_on_body_entered"]
+
+[editable path="Door-Shop/Interactable"]
+[editable path="gachaMachine"]
+[editable path="gachaMachine/Interactable"]
+[editable path="forg/Interactable"]
+[editable path="forg3/Interactable"]
+[editable path="Water"]
+[editable path="gachaBlue"]
+[editable path="gachaYellow"]
+[editable path="gachaRed"]

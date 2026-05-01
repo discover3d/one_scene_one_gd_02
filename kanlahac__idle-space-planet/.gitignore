@@ -1,0 +1,45 @@
+# Godot 4+ specific ignores
+.godot/
+.godot/cache/
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*~
+.cache/
+.local/
+*.cfg
+*.pck
+*.backup
+export/
+*.log
+
+# Godot-specific ignores
+.import/
+*.import
+export.cfg
+export_presets.cfg
+
+# User configuration files
+.editor_settings-*
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# IDE specific ignores
+.vs/
+*.sln
+*.user
+
+# Temporary files
+*.tmp
+*.temp
+

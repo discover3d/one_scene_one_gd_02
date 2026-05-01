@@ -1,0 +1,8 @@
+[configuration]
+entry_symbol = "gde_example_library_init"
+compatibility_minimum = 4.1
+
+[libraries]
+windows.64 = "example.dll"
+windows.debug.x86_64 = "res://bin/example.windows.debug.64.dll"
+macos.debug = "res://bin/libexample.darwin.debug.64.dylib"

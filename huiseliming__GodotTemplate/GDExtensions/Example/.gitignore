@@ -1,0 +1,7 @@
+# godot-cpp
+godot-cpp/
+godot-cpp-godot-4.1.1-stable.zip
+build/
+
+# clangd index cache
+.cache/
